@@ -1,4 +1,7 @@
 import { Star, Award, Clock } from "lucide-react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+
 import therapist1 from "@/assets/therapist-1.jpg";
 import therapist2 from "@/assets/therapist-2.jpg";
 import therapist3 from "@/assets/therapist-3.jpg";
@@ -11,12 +14,12 @@ const TherapistSection = () => {
       image: therapist1,
       specialization: "Anxiety & Depression Specialist",
       experience: "8 years experience",
-      rating: 4.9,
+      rating: 4.5,
       reviews: 127,
       credentials: ["PhD Psychology", "Licensed Therapist"],
       languages: ["English", "Hindi", "Punjabi"],
       approach: "Cognitive Behavioral Therapy (CBT)",
-      availability: "Available Today"
+      availability: "Available Today",
     },
     {
       id: 2,
@@ -29,7 +32,7 @@ const TherapistSection = () => {
       credentials: ["MA Clinical Psychology", "Certified Counselor"],
       languages: ["English", "Gujarati", "Hindi"],
       approach: "Mindfulness-Based Therapy",
-      availability: "Available Tomorrow"
+      availability: "Available Tomorrow",
     },
     {
       id: 3,
@@ -42,29 +45,61 @@ const TherapistSection = () => {
       credentials: ["PhD Clinical Psychology", "EMDR Certified"],
       languages: ["English", "Hindi", "Bengali"],
       approach: "EMDR & Trauma-Focused Therapy",
-      availability: "Available This Week"
-    }
+      availability: "Available This Week",
+    },
   ];
 
-  return (
-    <section className="py-20 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 font-heading">
-            Meet Our Expert <span className="text-teal-primary">Therapists</span>
-          </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Our licensed therapists are here to help you on your journey to better mental health. 
-            Each specialist brings unique expertise and compassionate care.
-          </p>
-        </div>
+  const fadeUp = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0 },
+  };
 
-        {/* Therapist Cards Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* Section Header */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ staggerChildren: 0.15 }}
+          className="text-center mb-16"
+        >
+          <motion.h2
+            variants={fadeUp}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6"
+          >
+            Meet Our Expert{" "}
+            <span className="text-teal-primary">Therapists</span>
+          </motion.h2>
+          <motion.p
+            variants={fadeUp}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
+          >
+            Our licensed therapists are here to help you on your journey to better mental health.
+            Each specialist brings unique expertise and compassionate care.
+          </motion.p>
+        </motion.div>
+
+        {/* Therapist Cards */}
+        <motion.div
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={{
+            visible: { transition: { staggerChildren: 0.15 } },
+          }}
+        >
           {therapists.map((therapist) => (
-            <div
+            <motion.div
               key={therapist.id}
+              variants={fadeUp}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              whileHover={{ scale: 1.03 }}
               className="bg-white rounded-3xl p-6 shadow-card hover:shadow-soft transition-all duration-300 border border-border/20 group"
             >
               {/* Therapist Image */}
@@ -76,7 +111,6 @@ const TherapistSection = () => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                
                 {/* Availability Badge */}
                 <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2">
                   <div className="bg-green-soft text-teal-dark px-3 py-1 rounded-full text-xs font-medium border border-green-soft/50">
@@ -85,8 +119,9 @@ const TherapistSection = () => {
                 </div>
               </div>
 
-              {/* Therapist Info */}
+              {/* Info */}
               <div className="text-center space-y-4">
+                {/* Name & Specialization */}
                 <div>
                   <h3 className="text-xl font-bold text-foreground font-heading mb-1">
                     {therapist.name}
@@ -123,7 +158,6 @@ const TherapistSection = () => {
                       {therapist.experience}
                     </span>
                   </div>
-                  
                   <div className="flex items-center justify-center space-x-2">
                     <Award className="w-4 h-4 text-teal-primary" />
                     <span className="text-sm text-muted-foreground">
@@ -149,20 +183,33 @@ const TherapistSection = () => {
                   "{therapist.approach}"
                 </p>
 
-                {/* CTA Button */}
-                <button className="w-full bg-teal-primary text-white py-3 px-6 rounded-xl font-medium hover:bg-teal-dark transition-colors duration-300 shadow-button">
+                {/* CTA */}
+                <Link
+                  to={`/therapists/${therapist.id}`}
+                  className="block w-full bg-teal-primary text-white py-3 px-6 rounded-xl font-medium hover:bg-teal-dark transition-colors duration-300 shadow-button"
+                >
                   View Profile
-                </button>
+                </Link>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        {/* View All Therapists Button */}
+        {/* View All Button */}
         <div className="text-center mt-12">
-          <button className="bg-white text-teal-primary border-2 border-teal-primary py-3 px-8 rounded-xl font-medium hover:bg-teal-primary hover:text-white transition-all duration-300 shadow-soft">
-            View All Therapists
-          </button>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+          >
+            <Link
+              to="/therapists"
+              className="inline-block bg-white text-teal-primary border-2 border-teal-primary py-3 px-8 rounded-xl font-medium hover:bg-teal-primary hover:text-white transition-all duration-300 shadow-soft"
+            >
+              View All Therapists
+            </Link>
+          </motion.div>
         </div>
       </div>
     </section>
